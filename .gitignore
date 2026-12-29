@@ -1,0 +1,14 @@
+.gradle/
+.idea/
+.kotlin/
+build/
+**/build/
+local.properties
+*.iml
+*.apk
+hs_err_pid*.log
+/opencode.jsonc
+/world.map
+/world.osm
+/world-50m.map
+/world-50m.osm
