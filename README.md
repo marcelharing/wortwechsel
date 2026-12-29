@@ -46,4 +46,4 @@ The app stores language and color preferences and the language selection for Acr
 
 ## License
 
-The software is licensed under the [MIT License](LICENSE), copyright 2026 Wortwechsel. Third-party content, fonts and map data have their own licenses; see the attributions above, the map documentation and the license information in the app.
+The software and original Wortwechsel launcher icon are licensed under the [MIT License](LICENSE), copyright 2026 Wortwechsel. Third-party content, fonts and map data have their own licenses; see the attributions above, the map documentation and the license information in the app.
