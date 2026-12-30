@@ -33,7 +33,7 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`; the uns
 With an emulator or a test device connected, run `bash ./gradlew :app:connectedDebugAndroidTest` (Windows: `.\gradlew.bat :app:connectedDebugAndroidTest`) for the instrumented card-flow tests. Use a test device or emulator where the debug APK can be installed.
 
 ## Roadmap
-[ ] Improve tablet compatibility for wide-screen layouts
+- [] Improve tablet compatibility for wide-screen layouts
 
 ## Content and attribution
 
