@@ -32,7 +32,7 @@ jobs:
           api-level: 36
           arch: x86_64
           target: google_apis
-          profile: Pixel Tablet
+          profile: Nexus 10
           ram-size: 4096M
           heap-size: 1024M
           emulator-boot-timeout: 900
