@@ -9,8 +9,8 @@ adb shell settings put system user_rotation 0
 adb shell wm size | tee tablet-results/display.txt
 adb shell wm density | tee -a tablet-results/display.txt
 
-./gradlew --no-daemon :app:connectedDebugAndroidTest
-./gradlew --no-daemon :app:installDebug
+bash ./gradlew --no-daemon :app:connectedDebugAndroidTest
+bash ./gradlew --no-daemon :app:installDebug
 adb shell am start -n de.wortwechsel.app/de.wortwechsel.app.MainActivity
 adb shell uiautomator dump /sdcard/tablet-portrait.xml
 adb exec-out screencap -p > tablet-results/portrait.png
