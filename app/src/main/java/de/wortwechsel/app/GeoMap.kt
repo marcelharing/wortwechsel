@@ -169,7 +169,7 @@ internal fun GeoMapDialog(
                                 gravity = Gravity.CENTER_VERTICAL
                             }
                             val back = TextView(ctx).apply {
-                                text = "‹  " + t("Zurück zur Frage", "Back to question", "Torna alla domanda", "Retour à la question", "Volver a la pregunta", "Terug naar de vraag", "Wróć do pytania", "Voltar à pergunta", "Zpět k otázce")
+                                text = t("‹  Zurück zur Frage", "‹  Back to question", "‹  Torna alla domanda", "‹  Retour à la question", "‹  Volver a la pregunta", "‹  Terug naar de vraag", "‹  Wróć do pytania", "‹  Voltar à pergunta", "‹  Zpět k otázce")
                                 textSize = 17f
                                 typeface = Typeface.DEFAULT_BOLD
                                 setTextColor(foregroundArgb)

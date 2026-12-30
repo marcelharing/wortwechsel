@@ -1,0 +1,44 @@
+name: Android tablet check
+
+on:
+  push:
+    branches: [test/tablet-sdk37]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tablet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/wrapper-validation@v4
+      - name: Install Android SDK
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;36.0.0"'
+      - name: Enable hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run tests and capture tablet screens
+        uses: reactivecircus/android-emulator-runner@4c44018e59b437e86cdfc41da381398f93ed8808 # v2
+        with:
+          api-level: 37
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash .github/workflows/tablet-check.sh
+      - name: Upload tablet results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-tablet-results
+          path: |
+            app/build/reports/androidTests/
+            tablet-results/

@@ -21,7 +21,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -36,6 +38,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.edit
 import androidx.core.view.WindowCompat
 
 class MainActivity : ComponentActivity() {
@@ -426,7 +429,7 @@ private fun WortwechselApp() {
                             LanguageToggle(option.label, selected) {
                                 if (selected && borderlessLanguages.values.count { it } == 1) return@LanguageToggle
                                 borderlessLanguages[option] = !selected
-                                preferences.edit().putBoolean(option.preferenceKey, !selected).apply()
+                                preferences.edit { putBoolean(option.preferenceKey, !selected) }
                             }
                         }
                     }
@@ -623,7 +626,7 @@ private fun WortwechselApp() {
                                     text = { Text(option.label) },
                                     onClick = {
                                         language = option
-                                        preferences.edit().putString("language", option.name).apply()
+                                        preferences.edit { putString("language", option.name) }
                                         languageMenuExpanded = false
                                     },
                                     trailingIcon = { if (language == option) Text("✓") },
@@ -641,7 +644,7 @@ private fun WortwechselApp() {
                     Spacer(Modifier.height(4.dp))
                     SettingsAction(t("Farbkombination ändern", "Change color combination", "Cambia combinazione di colori", "Changer les couleurs", "Cambiar los colores", "Kleuren veranderen", "Zmień kolory", "Alterar cores", "Změnit barvy"), marker = ">>") {
                         paletteIndex = palettes.indices.filter { it != paletteIndex }.random()
-                        preferences.edit().putInt("palette", paletteIndex).apply()
+                        preferences.edit { putInt("palette", paletteIndex) }
                     }
                     Spacer(Modifier.height(8.dp))
                     HorizontalDivider(color = palette.ink)
@@ -787,7 +790,8 @@ private fun SettingsAction(label: String, marker: String, onClick: () -> Unit) {
 
 @Composable
 private fun DebateCredits(language: Language, onSource: () -> Unit) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
+    val configuration = LocalConfiguration.current
     var showLicense by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
@@ -811,7 +815,9 @@ private fun DebateCredits(language: Language, onSource: () -> Unit) {
         }
         Text(licenseLink, modifier = Modifier.clickable(role = Role.Button) { showLicense = !showLicense }, style = MaterialTheme.typography.bodySmall)
         if (showLicense) {
-            val license = remember { context.resources.openRawResource(R.raw.cdla_permissive_2_0).bufferedReader().use { it.readText() } }
+            val license = remember(resources, configuration) {
+                resources.openRawResource(R.raw.cdla_permissive_2_0).bufferedReader().use { it.readText() }
+            }
             Text(license, style = MaterialTheme.typography.bodySmall)
         }
     }

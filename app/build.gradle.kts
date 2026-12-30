@@ -6,11 +6,12 @@ plugins {
 android {
     namespace = "de.wortwechsel.app"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "de.wortwechsel.app"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 37
         versionCode = 1
         versionName = "0.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -32,12 +33,12 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation("org.mapsforge:mapsforge-map-android:0.25.0")
-    implementation("org.mapsforge:mapsforge-map-reader:0.25.0")
-    debugImplementation("androidx.compose.ui:ui-tooling")
-    testImplementation("junit:junit:4.13.2")
+    implementation(libs.mapsforge.map.android)
+    implementation(libs.mapsforge.map.reader)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    testImplementation(libs.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
