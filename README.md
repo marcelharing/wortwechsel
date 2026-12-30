@@ -34,11 +34,11 @@ With an emulator or a test device connected, run `bash ./gradlew :app:connectedD
 
 ## Content and attribution
 
-Unless otherwise stated questions may be reused under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+All questions are made exclusively for the app and may be reused under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with the following exceptions:
 
-The Debate deck includes selected statements from the [IBM Research Debate Speeches dataset](https://huggingface.co/datasets/ibm-research/debate_speeches), translated and adapted into questions. The dataset is licensed under [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/); the full license is included in `app/src/main/res/raw/cdla_permissive_2_0.txt` and available on the deck page in the app.
+The "Debatable Questions" deck includes selected statements from the [IBM Research Debate Speeches dataset](https://huggingface.co/datasets/ibm-research/debate_speeches), translated and adapted into questions. The dataset is licensed under [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/); the full license is included in `app/src/main/res/raw/cdla_permissive_2_0.txt` and available on the deck page in the app.
 
-The getting-to-know-you, Would You Rather and This or That duo decks include a selection from [Icebreaker questions by RetroLift (fun-retro.com), AIYUN](https://fun-retro.com/icebreaker-questions/download/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The questions were selected, translated into German and adapted in part.
+The "Getting To Know You", "Would You Rather" and "This or That" decks include a selection from [Icebreaker questions by RetroLift (fun-retro.com), AIYUN](https://fun-retro.com/icebreaker-questions/download/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Privacy
 
