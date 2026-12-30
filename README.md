@@ -12,7 +12,7 @@ Wortwechsel is an Android app designed to help you start good conversations. Tak
 
 ## Getting started
 
-Use JDK 17 and Android SDK Platform 35 with Build Tools 34.0.0. To run the app, use a device or emulator running Android 8.0 (API 26) or newer.
+Use JDK 17 and Android SDK Platform 37.0 with Build Tools 36.0.0. To run the app, use a device or emulator running Android 8.0 (API 26) or newer.
 
 Android Studio is optional. For command-line builds, set `JAVA_HOME` to your JDK 17 installation and `ANDROID_HOME` to your Android SDK location. Then use the Gradle wrapper:
 
